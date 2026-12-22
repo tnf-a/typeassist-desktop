@@ -1,0 +1,135 @@
+# TypeAssist Desktop – Konfiguration
+# Nach Änderungen: Tray-Icon → "Konfiguration neu laden" (oder App neu starten).
+
+[general]
+# Hotkey für das Popup-Menü (wirkt auf markierten Text; ohne Markierung auf das ganze Textfeld)
+menu_hotkey = "ctrl+alt+space"
+# Mausklick für das Popup-Menü an der Mausposition: Modifier + "right" oder "middle"; "" = aus
+menu_mouse = "ctrl+middle"
+# Ergebnis des Menüs bei nicht editierbarem Text (z.B. Webseite) in einem Popup-Fenster zeigen:
+#   "auto" = Popup nur außerhalb von Textfeldern, "always" = immer Popup, "never" = immer ersetzen
+popup_mode = "auto"
+# Hotkey zum Pausieren/Fortsetzen aller Trigger
+pause_hotkey = "ctrl+alt+p"
+# Trigger-Syntax für freie Anweisungen: <prefix>Anweisung<suffix>, z.B.  ..:mach daraus eine Absage..
+custom_prefix = "..:"
+custom_suffix = ".."
+# Rückgängig: stellt den Originaltext der letzten Ersetzung wieder her
+undo_trigger = "..undo"
+# Was bei einem Trigger am Textende verarbeitet wird:
+#   "all"       = ganzes Textfeld (Strg+A) – wie TypeAssist auf Android
+#   "paragraph" = nur der aktuelle Absatz (Strg+Umschalt+Pfeil hoch) – sicherer in Word & Co.
+scope = "all"
+# Programme (exe-Name, klein), in denen stattdessen nur der Absatz verarbeitet wird
+paragraph_apps = ["winword.exe", "onenote.exe", "soffice.bin", "obsidian.exe", "notion.exe"]
+# Programme, in denen Trigger komplett ignoriert werden
+ignore_apps = ["keepass.exe", "1password.exe", "mstsc.exe"]
+# Wartezeiten in Sekunden (bei langsamen Apps erhöhen)
+key_delay = 0.06
+clipboard_timeout = 1.0
+
+[provider]
+# type: "anthropic" | "gemini" | "openai" (OpenAI-kompatibel: OpenAI, OpenRouter, Mistral, Ollama, LM Studio …)
+type = "anthropic"
+# claude-haiku-5-5 = schnell & günstig; claude-sonnet-5-5 / claude-opus-5-5 = stärker, langsamer
+model = "claude-haiku-5-5"
+# Denktiefe (nur Anthropic): low | medium | high – "low" ist schnell und reicht für Textarbeit
+effort = "low"
+# Server-seitiger Fallback bei abgelehnten Anfragen (nur Opus/Sonnet/Fable; Haiku unterstützt das nicht)
+fallbacks = false
+# API-Key: Umgebungsvariable (empfohlen). Nur wenn das nicht geht, den Key unter api_key
+# eintragen – dann diese Datei NIE committen (oder eine Kopie per TYPEASSIST_CONFIG nutzen).
+api_key_env = "ANTHROPIC_API_KEY"
+api_key = ""
+base_url = "https://api.anthropic.com"
+timeout = 60
+
+# Beispiele für andere Provider (obigen Block ersetzen):
+# [provider]
+# type = "gemini"
+# model = "gemini-2.5-flash"
+# api_key_env = "GEMINI_API_KEY"
+#
+# [provider]
+# type = "openai"
+# base_url = "http://localhost:11434/v1"   # Ollama lokal
+# model = "llama3.1"
+
+[prompts]
+# Wird jedem Befehl vorangestellt
+system = """You are a text transformation engine embedded in the user's keyboard.
+You receive a text and an instruction. Return ONLY the resulting text – no preamble,
+no explanations, no quotes, no markdown code fences. Preserve line breaks, lists and
+the general formatting unless the instruction says otherwise. Keep names, URLs,
+numbers and placeholders unchanged. If the text is already fine, return it unchanged."""
+
+# ---------------------------------------------------------------------------
+# Befehle. Jeder Befehl:
+#   trigger = Zeichenfolge am Textende, die den Befehl auslöst ("" = nur im Menü)
+#   label   = Anzeige im Popup-Menü
+#   prompt  = Anweisung an die KI
+#   mode    = "replace" (Text ersetzen, Standard) | "append" (Antwort anhängen)
+#   menu    = im Popup-Menü anzeigen (Standard true)
+# Hinweis: Kein Trigger darf mit einem anderen beginnen (z.B. nicht "..tr" und "..tre").
+# ---------------------------------------------------------------------------
+
+[[commands]]
+trigger = "..g"
+label = "Rechtschreibung & Grammatik korrigieren"
+prompt = "Correct spelling, grammar and punctuation. Keep the original language, wording and tone as much as possible."
+
+[[commands]]
+trigger = "..tre"
+label = "Übersetzen → Englisch"
+prompt = "Translate the text into natural, fluent English."
+
+[[commands]]
+trigger = "..trd"
+label = "Übersetzen → Deutsch"
+prompt = "Translate the text into natural, fluent German."
+
+[[commands]]
+trigger = "..tri"
+label = "Übersetzen → Italienisch"
+prompt = "Translate the text into natural, fluent Italian."
+
+[[commands]]
+trigger = "..imp"
+label = "Stil verbessern"
+prompt = "Improve the writing: clearer, more concise, better flow. Keep the language, meaning and tone."
+
+[[commands]]
+trigger = "..pol"
+label = "Höflicher formulieren"
+prompt = "Rewrite the text in a polite, friendly and professional tone. Keep the language."
+
+[[commands]]
+trigger = "..cas"
+label = "Lockerer formulieren"
+prompt = "Rewrite the text in a casual, relaxed tone. Keep the language."
+
+[[commands]]
+trigger = "..form"
+label = "Formell / Business"
+prompt = "Rewrite the text in a formal business style. Keep the language."
+
+[[commands]]
+trigger = "..short"
+label = "Kürzen"
+prompt = "Shorten the text to its essentials, roughly half the length. Keep the language."
+
+[[commands]]
+trigger = "..bul"
+label = "In Stichpunkte umwandeln"
+prompt = "Convert the text into a concise bullet-point list using '- ' as bullet. Keep the language."
+
+[[commands]]
+trigger = "..mail"
+label = "Als E-Mail ausformulieren"
+prompt = "Turn the notes into a complete, well-structured email with greeting and closing. Keep the language of the notes."
+
+[[commands]]
+trigger = "..ta"
+label = "KI fragen (Antwort anhängen)"
+mode = "append"
+prompt = "Answer the question or fulfil the request in the text. Reply in the language of the text. Return only the answer."

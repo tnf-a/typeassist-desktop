@@ -1,0 +1,7 @@
+anthropic>=2.15,<3
+keyboard==0.13.5
+mouse==0.7.1
+pillow>=13.0,<14
+pyperclip>=1.11,<2
+pystray==0.19.5
+uiautomation==2.0.29
